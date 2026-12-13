@@ -20,3 +20,19 @@ class InventoryItem:
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"{field} is required")
         return value.strip()
+
+    @property
+    def rental_id(self):
+        return self._rental_id
+    @property
+    def status(self):
+        return self._status
+    @property
+    def is_instock(self):
+        return status_instock(self.status)
+    def rent(self):
+        if not self.is_instock:
+            raise ValueError("only in stock items can be rented")
+        self._status = "rented"
+    def __str__(self):
+        return f"{self.rental_id} ({self.status})"

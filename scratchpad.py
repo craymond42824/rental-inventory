@@ -1,9 +1,10 @@
 from rentalinventory.models import InventoryItem
-
-for value in ("IN STOCK", "  ", None, "missing"):
-    try:
-        item = InventoryItem("123", "book", "The Great Gatsby", "F. Scott Fitzgerald", 1925, 4.5, value)
-    except ValueError as error:
-        print(repr(value), str(error))
-    else:
-        print(repr(value), "accepted")
+rentitem = InventoryItem("R001", "book", "The Great Gatsby", "F. Scott Fitzgerald", 1925, 4.5, "in stock")
+print(rentitem.status, rentitem.is_instock)
+result = rentitem.rent()
+print(result, rentitem.status, rentitem.is_instock)
+try:
+    rentitem.rent()
+except ValueError as error:
+    print(error)
+print(rentitem)
