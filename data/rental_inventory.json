@@ -1,0 +1,64 @@
+
+[
+    {
+        "rental_id": "0001",
+        "type": "Book",
+        "title": "Dune",
+        "creator": "Frank Herbert",
+        "year": 1965,
+        "rating": 9.2,
+        "status": "rented",
+        "pages": 412
+    },
+    {
+        "rental_id": "0002",
+        "type": "Video Game",
+        "title": "Kingdom Hearts",
+        "creator": "Square Enix",
+        "year": 2002,
+        "rating": 9.0,
+        "status": "in stock",
+        "platform": "PlayStation 2"
+    },
+    {
+        "rental_id": "0003",
+        "type": "Movie",
+        "title": "Spirited Away",
+        "creator": "Hayao Miyazaki",
+        "year": 2001,
+        "rating": 9.5,
+        "status": "rented",
+        "runtime": 125
+    },
+    {
+        "rental_id": "0004",
+        "type": "Book",
+        "title": "The Hobbit",
+        "creator": "J.R.R. Tolkien",
+        "year": 1937,
+        "rating": 8.8,
+        "status": "out of stock",
+        "pages": 310
+    },
+    {
+        "rental_id": "0005",
+        "type": "Video Game",
+        "title": "The Legend of Zelda: Breath of the Wild",
+        "creator": "Nintendo",
+        "year": 2017,
+        "rating": 9.7,
+        "status": "rented",
+        "platform": "Nintendo Switch"
+    },
+    {
+        "rental_id": "0006",
+        "type": "Movie",
+        "title": "Inception",
+        "creator": "Christopher Nolan",
+        "year": 2010,
+        "rating": 8.8,
+        "status": "in stock",
+        "runtime": 148
+    }
+
+]
