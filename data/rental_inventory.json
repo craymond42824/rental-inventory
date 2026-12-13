@@ -8,7 +8,7 @@
         "year": 1965,
         "rating": 9.2,
         "status": "rented",
-        "pages": 412
+        "pages": "412 pages"
     },
     {
         "rental_id": "0002",
@@ -17,7 +17,7 @@
         "creator": "Square Enix",
         "year": 2002,
         "rating": 9.0,
-        "status": "in stock",
+        "status": "in Stock",
         "platform": "PlayStation 2"
     },
     {
@@ -27,8 +27,8 @@
         "creator": "Hayao Miyazaki",
         "year": 2001,
         "rating": 9.5,
-        "status": "rented",
-        "runtime": 125
+        "status": "Rented",
+        "runtime": "125 minutes"
     },
     {
         "rental_id": "0004",
@@ -38,7 +38,7 @@
         "year": 1937,
         "rating": 8.8,
         "status": "out of stock",
-        "pages": 310
+        "pages": "310 pages"
     },
     {
         "rental_id": "0005",
@@ -47,7 +47,7 @@
         "creator": "Nintendo",
         "year": 2017,
         "rating": 9.7,
-        "status": "rented",
+        "status": "RENTED",
         "platform": "Nintendo Switch"
     },
     {
@@ -57,8 +57,8 @@
         "creator": "Christopher Nolan",
         "year": 2010,
         "rating": 8.8,
-        "status": "in stock",
-        "runtime": 148
+        "status": "   in stock",
+        "runtime": "148 minutes"
     }
 
 ]
