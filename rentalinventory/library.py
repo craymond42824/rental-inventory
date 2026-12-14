@@ -11,3 +11,5 @@ class Library:
         return ids
     def __len__(self):
         return len(self._items)
+    def __str__(self):
+        return "\n".join([str(item) for item in self._items])

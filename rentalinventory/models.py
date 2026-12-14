@@ -1,4 +1,4 @@
-from rentalinventory.rules import is_instock as status_instock
+from rules import is_instock as status_instock
 
 class InventoryItem:
     VALID_STATUSES = ("in stock", "out of stock", "rented")
