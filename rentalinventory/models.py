@@ -39,8 +39,29 @@ class InventoryItem:
         self._status = "rented"
 
     def __str__(self):
-        return f"{self.rental_id} ({self.status})"
+        return f"ID: {self.rental_id}\nStatus: {self.status}\nType: {self.type}\nTitle: {self.title}\nCreator: {self.creator}\nYear: {self.year}\nRating: {self.rating}"
 
     @classmethod
     def from_row(cls, row):
-        return cls(row.get("rental_id"), row.get("status"))
+        return cls(row.get("rental_id"), row.get("title"), row.get("creator"), row.get("year"), row.get("rating"), row.get("status"), row.get("pages") or row.get("duration") or row.get("platform"))
+
+class Book(InventoryItem):
+    def __init__(self, rental_id, title, creator, year, rating, status, pages):
+        super().__init__(rental_id, "Book", title, creator, year, rating, status)
+        self.pages = pages
+    def __str__(self):
+        return f"{super().__str__()}\nNumber of pages: {self.pages}"
+
+class Movie(InventoryItem):
+    def __init__(self, rental_id, title, creator, year, rating, status, duration):
+        super().__init__(rental_id, "Movie", title, creator, year, rating, status)
+        self.duration = duration
+    def __str__(self):
+        return f"{super().__str__()}\nDuration: {self.duration}"
+
+class VideoGame(InventoryItem):
+    def __init__(self, rental_id, title, creator, year, rating, status, platform):
+        super().__init__(rental_id, "Video Game", title, creator, year, rating, status)
+        self.platform = platform
+    def __str__(self):
+        return f"{super().__str__()}\nPlatform: {self.platform}"

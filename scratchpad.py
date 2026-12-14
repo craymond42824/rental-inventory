@@ -1,10 +1,5 @@
-from rentalinventory.models import InventoryItem
-rentitem = InventoryItem("R001", "book", "The Great Gatsby", "F. Scott Fitzgerald", 1925, 4.5, "in stock")
-print(rentitem.status, rentitem.is_instock)
-result = rentitem.rent()
-print(result, rentitem.status, rentitem.is_instock)
-try:
-    rentitem.rent()
-except ValueError as error:
-    print(error)
-print(rentitem)
+from rentalinventory.models import Book, Movie, VideoGame
+item = Book.from_row({"rental_id": "0099", "title": "1984", "creator": "George Orwell", "year": 1949, "rating": 4.8, "status": "in stock", "pages": 328})
+print(item)
+item.rent()
+print(item)
