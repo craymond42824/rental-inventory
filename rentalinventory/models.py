@@ -38,12 +38,17 @@ class InventoryItem:
             raise ValueError("only in stock items can be rented")
         self._status = "rented"
 
+    def return_item(self):
+        if self._status != "rented":
+            raise ValueError("only rented items can be returned")
+        self._status = "in stock"
+
     def __str__(self):
         return f"ID: {self.rental_id}\nStatus: {self.status}\nType: {self.type}\nTitle: {self.title}\nCreator: {self.creator}\nYear: {self.year}\nRating: {self.rating}"
 
     @classmethod
     def from_row(cls, row):
-        return cls(row.get("rental_id"), row.get("title"), row.get("creator"), row.get("year"), row.get("rating"), row.get("status"), row.get("pages") or row.get("duration") or row.get("platform"))
+        return cls(row.get("rental_id"), row.get("title"), row.get("creator"), row.get("year"), row.get("rating"), row.get("status"), row.get("pages") or row.get("runtime") or row.get("platform"))
 
 class Book(InventoryItem):
     def __init__(self, rental_id, title, creator, year, rating, status, pages):
@@ -53,11 +58,11 @@ class Book(InventoryItem):
         return f"{super().__str__()}\nNumber of pages: {self.pages}"
 
 class Movie(InventoryItem):
-    def __init__(self, rental_id, title, creator, year, rating, status, duration):
+    def __init__(self, rental_id, title, creator, year, rating, status, runtime):
         super().__init__(rental_id, "Movie", title, creator, year, rating, status)
-        self.duration = duration
+        self.runtime = runtime
     def __str__(self):
-        return f"{super().__str__()}\nDuration: {self.duration}"
+        return f"{super().__str__()}\nRuntime: {self.runtime}"
 
 class VideoGame(InventoryItem):
     def __init__(self, rental_id, title, creator, year, rating, status, platform):
